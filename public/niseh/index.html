@@ -42,6 +42,13 @@
 .locked p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:62ch}
 .locked .meta{margin-top:11px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .acts .btn{justify-content:center}
+/* зөвшөөрөл эзэмшигчдийн хуудас руу орох карт */
+a.zv-entry{display:block;color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+a.zv-entry:hover{transform:translateY(-3px)}
+a.zv-entry:hover .btn.pri{background:var(--accent-2)}
+.zv-mini{display:flex;gap:10px 28px;flex-wrap:wrap;margin:18px 0 0}
+.zv-mini dt{font-size:11.5px;color:var(--ink-3)}
+.zv-mini dd{margin:2px 0 0;font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .hero.globe-grab{cursor:grab}
 .hero.globe-drag{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .hero.globe-pt{cursor:pointer}
@@ -99,6 +106,11 @@
   <symbol id="i-plane2" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></g></symbol>
   <symbol id="i-pin2" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
   <symbol id="i-road2" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M4 21 9 3M20 21 15 3M12 4v2.5M12 10.5v3M12 17.5V20"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-grad" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></symbol>
+  <symbol id="i-tower" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></g></symbol>
+  <symbol id="i-fuel" viewBox="0 0 34 34"><g transform="translate(-0.0 -0.0) scale(1.4167)" stroke-width="1.48"><path d="M3 22h12M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-up" viewBox="0 0 12 12"><path d="M6 10.5v-9M2.2 5.3 6 1.5l3.8 3.8"/></symbol>
   <symbol id="f-jp" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
   <symbol id="f-de" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#dd0000"/><rect width="30" height="6.67" fill="#000"/></symbol>
@@ -192,6 +204,7 @@
         өнгөрч, нисэх буудлуудад 22&nbsp;383 удаа хөөрч, буусан.</p>
       <div class="cta-row">
         <a class="btn pri" href="#stat">Үзүүлэлт үзэх <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn sec" href="zovshoorol/">Зөвшөөрөл эзэмшигчид</a>
         <a class="btn sec" href="#hyanalt">Хяналтын мэдээллийн сан</a>
       </div>
       <div class="stats" aria-label="Гол үзүүлэлт">
@@ -676,6 +689,31 @@
       9 дүгээр сар (2026.10.20), Хүснэгт 6–10. Олон улсын тээвэрлэгчийн задаргаа — 2026 оны 6 дугаар сарын мэдээ.</p>
   </section>
 
+  <section class="blk" id="zovshoorol">
+    <div class="sec-h">
+      <h3 data-k="Зөвшөөрөл">Зөвшөөрөл эзэмшигчид</h3>
+      <p>Иргэний нисэхийн ерөнхий газраас гэрчилгээ, зөвшөөрөл авсан дотоод, гадаадын байгууллагууд.</p>
+    </div>
+
+    <a class="entry zv-entry" href="zovshoorol/">
+      <div class="eb">
+        <div>
+          <h4>Иргэний нисэхийн салбарын зөвшөөрөл эзэмшигчдийн мэдээлэл</h4>
+          <p>Агаарын тээвэрлэгч, аэродром, техник үйлчилгээ, агаарын навигаци, сургалтын байгууллага
+             зэрэг 8 ангиллын гэрчилгээ эзэмшигчдийн бүртгэл, хүчинтэй хугацаа, сунгалт ойртсон
+             гэрчилгээ, бүртгэлтэй агаарын хөлөг.</p>
+          <dl class="zv-mini">
+            <div><dt>Дотоодын гэрчилгээ</dt><dd>65</dd></div>
+            <div><dt>Байгууллага</dt><dd>38</dd></div>
+            <div><dt>Гадаадын байгууллага</dt><dd>51</dd></div>
+          </dl>
+        </div>
+        <div class="acts"><span class="btn pri">Мэдээллийг үзэх <span aria-hidden="true">→</span></span></div>
+      </div>
+      <div class="note">ИНЕГ-ын гэрчилгээний жагсаалт, агаарын хөлгийн бүртгэлд үндэслэв · 2026.12.03-ны байдлаар</div>
+    </a>
+  </section>
+
   <section class="blk" id="hyanalt">
     <div class="sec-h">
       <h3 data-k="Хяналт">Хяналтын мэдээллийн сан</h3>
@@ -751,6 +789,7 @@
       <div>
         <h4>Мэдээллийн сан</h4>
         <p><a href="../">Нүүр хуудас</a><br>
+           <a href="zovshoorol/">Зөвшөөрөл эзэмшигчид</a><br>
            <a href="../hyanalt/">Хяналтын мэдээллийн сан</a></p>
       </div>
       <div>
