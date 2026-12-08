@@ -14,6 +14,26 @@
 <link rel="stylesheet" href="../assets/sector.css">
 <link rel="stylesheet" href="../assets/ui-2027.css">
 <link rel="stylesheet" href="../assets/kpi.css">
+<style>
+/* хяналт шалгалтын хуудас руу орох карт (Иргэний нисэхийн хуудасны загвараар) */
+.entry{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--deep);
+  border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.entry .eb{padding:24px 26px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media(max-width:720px){.entry .eb{grid-template-columns:1fr}}
+.entry h4{font-size:19px;font-weight:700;margin:0 0 8px}
+.entry p{margin:0;font-size:14px;color:var(--ink-2);max-width:56ch}
+.entry .acts{display:flex;flex-direction:column;gap:10px;min-width:210px}
+.entry .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;
+  font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.entry .note{padding:13px 26px;border-top:1px solid var(--line);background:var(--deep-soft);
+  font-size:12.5px;color:var(--ink-2)}
+a.hs-entry{display:block;color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+a.hs-entry:hover{transform:translateY(-3px)}
+.hs-mini2{display:flex;gap:10px 28px;flex-wrap:wrap;margin:18px 0 0}
+.hs-mini2 dt{font-size:11.5px;color:var(--ink-3)}
+.hs-mini2 dd{margin:2px 0 0;font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hs-mini2 dd small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+</style>
 </head>
 <body class="night">
 
@@ -138,6 +158,7 @@
         төмөр зам гүйцэтгэж байна.</p>
       <div class="cta-row">
         <a class="btn pri" href="#stat">Үзүүлэлт үзэх <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn sec" href="hyanalt-shalgalt/">Хяналт шалгалт <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn sec" href="../">← Нүүр хуудас</a>
       </div>
       <div class="stats" aria-label="Гол үзүүлэлт">
@@ -399,6 +420,31 @@
       Хүснэгт 1-тэй нийцэх 16 606.5-ыг ашиглав.</p>
   </section>
 
+  <section class="blk" id="hyanalt-shalgalt">
+    <div class="sec-h">
+      <h3 data-k="Хяналт">Төмөр замын хяналт шалгалт</h3>
+      <p>Төмөр замын салбарт хийсэн хяналт шалгалт, хүргүүлсэн албан шаардлага, илрүүлсэн зөрчил,
+        ногдуулсан торгуулийн тоон үзүүлэлт.</p>
+    </div>
+    <a class="entry hs-entry" href="hyanalt-shalgalt/">
+      <div class="eb">
+        <div>
+          <h4>Төмөр замын хяналт шалгалт · 2026 он</h4>
+          <p>Хөдлөх бүрэлдэхүүн, салбар зам, хуулийн этгээдийн хяналт шалгалт, албан шаардлагын биелэлт,
+             зөрчлийн хэрэг шийдвэрлэлт, торгуулийн барагдуулалт.</p>
+          <dl class="hs-mini2">
+            <div><dt>Хяналт шалгалт</dt><dd>49</dd></div>
+            <div><dt>Хөдлөх бүрэлдэхүүн</dt><dd>2&nbsp;445</dd></div>
+            <div><dt>Албан шаардлага</dt><dd>45</dd></div>
+            <div><dt>Торгууль</dt><dd>65.0<small>сая ₮</small></dd></div>
+          </dl>
+        </div>
+        <div class="acts"><span class="btn pri">Мэдээллийг үзэх <span aria-hidden="true">→</span></span></div>
+      </div>
+      <div class="note">Хяналт шалгалтын тоон тайлангийн хүснэгт (А/39 тушаалын маягт)-д үндэслэв · 2026 он</div>
+    </a>
+  </section>
+
 </main>
 
 <footer class="gov-foot">
@@ -421,6 +467,7 @@
       <div>
         <h4>Мэдээллийн сан</h4>
         <p><a href="../">Нүүр хуудас</a><br>
+           <a href="hyanalt-shalgalt/">Төмөр замын хяналт шалгалт</a><br>
            <a href="../hyanalt/">Хяналтын мэдээллийн сан</a></p>
       </div>
       <div>

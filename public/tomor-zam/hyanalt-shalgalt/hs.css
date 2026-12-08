@@ -1,0 +1,64 @@
+/* ============================================================
+   Төмөр зам · «Хяналт шалгалт» дэд хуудас
+   ------------------------------------------------------------
+   Салбарын хуудасны (sector.css, ui-2027.css, kpi.css) бүрэлдэхүүнийг
+   ашиглана. Энд зөвхөн тухайн хуудасны нэмэлт: замын мөр, гарчиг,
+   биелэлтийн мөр, задаргааны багана, жижиг тэмдэг.
+   ============================================================ */
+.hs-page{padding-top:34px}
+.hs-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;font-size:12.5px;color:var(--ink-3)}
+.hs-crumb a{color:var(--ink-2);text-decoration:none}
+.hs-crumb a:hover{color:var(--ink);text-decoration:underline}
+.hs-crumb [aria-current]{color:var(--ink)}
+.hs-head{margin-bottom:26px}
+.hs-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--ink);max-width:28ch}
+.hs-head h2::after{content:"";display:block;width:52px;height:3px;margin-top:16px;border-radius:2px;background:var(--gold)}
+body.night .hs-head p{font-size:14.5px;max-width:72ch}
+.hs-head p b{color:var(--ink);font-weight:600}
+
+/* ---------- биелэлтийн мөр (тоо / нийт → хувь) ---------- */
+.hs-prog{display:flex;flex-direction:column}
+.hs-pr{padding:12px 0;border-top:1px solid var(--line-soft)}
+.hs-pr:first-child{border-top:0;padding-top:0}
+.hs-pr .t{display:flex;align-items:baseline;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.hs-pr .t b{margin-left:auto;font-size:20px;font-weight:650;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hs-pr .s{margin-top:3px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hs-bar{height:8px;margin-top:9px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.hs-bar i{display:block;height:100%;border-radius:99px;background:var(--c,var(--good));
+  transform-origin:left;animation:hs-grow 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes hs-grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.hs-bar i,.hs-stack i{animation:none}}
+
+/* ---------- задаргааны (stacked) багана ---------- */
+.hs-stack{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;background:var(--surface-3)}
+.hs-stack i{display:block;height:100%;transform-origin:left;animation:hs-grow 1s cubic-bezier(.22,1,.36,1) both}
+.hs-leg{list-style:none;margin:14px 0 0;padding:0}
+.hs-leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;
+  padding:8px 0;border-top:1px solid var(--line-soft);font-size:13px;color:var(--ink-2)}
+.hs-leg li:first-child{border-top:0}
+.hs-leg i{width:10px;height:10px;border-radius:3px}
+.hs-leg b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.hs-leg span.p{min-width:48px;text-align:right;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- жижиг тоон хавтан ---------- */
+.hs-mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin-top:14px}
+.hs-mini div{display:flex;flex-direction:column;padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.hs-mini dt{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+.hs-mini dd{margin:auto 0 0;padding-top:4px;font-size:21px;font-weight:650;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hs-mini dd small{font-size:11.5px;font-weight:400;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+
+/* ---------- хүснэгт ---------- */
+.hs-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.hs-tbl th,.hs-tbl td{padding:10px 10px;text-align:right;white-space:nowrap;border-top:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
+.hs-tbl thead th{border-top:0;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);white-space:normal;vertical-align:bottom}
+.hs-tbl th[scope=row]{text-align:left;font-weight:600;color:var(--ink);white-space:normal}
+.hs-tbl th[scope=row] small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.hs-tbl td{color:var(--ink-2)}
+.hs-tbl td.z{color:var(--ink-3)}
+.hs-tbl tfoot td,.hs-tbl tfoot th{border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hs-tbl .pc{display:inline-block;min-width:54px}
+.hs-mini.q2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hs-split{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.hs-split .hs-mini{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.hs-split{grid-template-columns:1fr}}
