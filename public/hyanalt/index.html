@@ -3018,12 +3018,8 @@ function viewReport(){
             <div class="legend">${legend("ais","var(--s3)")}</div>
           </div>
         </div>
-        <p class="small muted" style="margin:12px 0 0">НХҮ ажилтны тоо 2025.06.02-ны байдлаар.
-        Эдгээр нь нэгтгэсэн үзүүлэлт — хүн тус бүрийн үнэмлэхийн бүртгэл энэ санд ороогүй.</p>
       </div>
     </section>
-
-    ${repBlocks()}
   </div>`;
 }
 
@@ -3090,9 +3086,6 @@ function dashCfgPanel(){
         тодоор бичигдэнэ. Доорх буржгар хаалттай түлхүүрүүд амьд утгаар солигдоно:
         ${Object.keys(INTL_PH_HELP).map(k=>`<span class="code">{${k}}</span>`).join(" ")}.</div></div>
       ${(d.intl||[]).map((it,i)=>row("intl",it,i,(d.intl||[]).length)).join("")}
-
-      <div class="eyebrow" style="margin:18px 0 4px">«Тайлан 2026 III улирал» хэсгийн самбарууд</div>
-      ${(d.rep||[]).map((it,i)=>row("rep",it,i,(d.rep||[]).length)).join("")}
 
       <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="btn primary" data-act="saveDash">Харагдацыг хадгалах</button>
