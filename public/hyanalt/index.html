@@ -451,6 +451,9 @@ const REPORT = {
   ],
   usoap: {area:"Аэродром, газрын туслах хэрэгсэл (AGA)", pq:153, score:83.06,
           dates:"2026.04.22 – 05.04", note:"2010 оны гүйцэтгэлийн түвшнээ тогтвортой хадгалсан.",
+          /* 2026 оны аудитын ICAO-гийн албан ёсны үзүүлэлт (iSTARS · USOAP CMA):
+             нийт EI ба CE-1…CE-8-ийн EI, хувиар */
+          ei:74.85, ce:[71.43, 82.95, 75.00, 83.72, 86.61, 71.51, 74.07, 34.15],
           icvm:{year:2017, ei:89.55, weak:[["CE-2","Тодорхой үйл ажиллагааны дүрэм (ИНД)",78.35],
                                            ["CE-7","Хяналт шалгалтын үүрэг",81.08]],
                 capDays:45}},
@@ -2949,26 +2952,23 @@ function viewReport(){
         <span class="hint">ICAO Doc 9734 · тогтолцооны хэмжүүр</span></header>
       <div class="body">
         <div class="tiles" style="margin-bottom:14px">
-          <div class="tile"><div class="k">AGA аудит ${esc(REPORT.usoap.dates)}</div>
-            <div class="v">${rn("usoap.score", REPORT.usoap.score)}</div>
+          <div class="tile"><div class="k">USOAP CMA ${esc(REPORT.usoap.dates)} · нийт EI</div>
+            <div class="v">${rn("usoap.ei", REPORT.usoap.ei)}%</div><div class="n">үр дүнтэй хэрэгжилт · ICAO</div></div>
+          <div class="tile"><div class="k">AGA чиглэл · 2026 аудит</div>
+            <div class="v">${rn("usoap.score", REPORT.usoap.score)}%</div>
             <div class="n">${rn("usoap.pq", REPORT.usoap.pq)} протокол асуулга</div></div>
           <div class="tile"><div class="k">ICVM ${REPORT.usoap.icvm.year} · нэгдсэн EI</div>
             <div class="v">${rn("usoap.icvm.ei", REPORT.usoap.icvm.ei)}%</div><div class="n">үр дүнтэй хэрэгжилт</div></div>
-          ${REPORT.usoap.icvm.weak.map((w,i)=>`<div class="tile warnv"><div class="k">${esc(w[0])} · хамгийн сул</div>
-            <div class="v">${rn(`usoap.icvm.weak.${i}.2`, w[2])}%</div><div class="n">${esc(w[1])}</div></div>`).join("")}
         </div>
         <div class="tblwrap"><table>
-          <thead><tr><th>Элемент</th><th>Агуулга</th><th>${REPORT.usoap.icvm.year} ICVM</th></tr></thead>
-          <tbody>${REPORT.ce.map(c=>{
-            const w=REPORT.usoap.icvm.weak.find(x=>x[0]===c[0]);
+          <thead><tr><th>Элемент</th><th>Агуулга</th><th class="num">2026 аудит · EI (ICAO)</th></tr></thead>
+          <tbody>${REPORT.ce.map((c,i)=>{
+            const v=(REPORT.usoap.ce||[])[i];
             return `<tr><td><span class="code">${esc(c[0])}</span></td><td class="small">${esc(c[1])}</td>
-              <td>${w?`<span class="chip warn"><span class="dot"></span>${w[2]}%</span>`
-                    :`<span class="muted small">тусад нь заагаагүй</span>`}</td></tr>`;}).join("")}</tbody>
+              <td class="num"><b>${rn(`usoap.ce.${i}`, v, x=>x==null?"—":Number(x).toFixed(2)+"%")}</b></td></tr>`;}).join("")}</tbody>
+          <tfoot><tr><td colspan="2">НИЙТ</td>
+            <td class="num">${REPORT.usoap.ei==null?"—":Number(REPORT.usoap.ei).toFixed(2)+"%"}</td></tr></tfoot>
         </table></div>
-        <div class="banner warn" style="margin-top:12px"><div>Гишүүн улс залруулах төлөвлөгөө (CAP)-өө USOAP CMA
-          Online Framework-д тайлан хүлээн авснаас хойш <b>${REPORT.usoap.icvm.capDays} хоногийн дотор</b> шинэчлэн байршуулах үүрэгтэй.
-          ICAO-гийн зөвлөмжөөр эрсдэлд суурилсан хяналтад шилжихээс өмнө суурь стандартын үр дүнтэй хэрэгжилт
-          <b>60-аас доошгүй хувь</b> байх ёстой.</div></div>
       </div>
     </section>
 
